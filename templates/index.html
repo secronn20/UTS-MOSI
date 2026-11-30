@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Growth Simulation | MOSI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">N</div>
+            <div>
+                <h2>NetSim</h2>
+                <span>MOSI PROJECT</span>
+            </div>
+        </div>
+
+        <div class="side-label">MENU UTAMA</div>
+        <a href="#dashboard" class="nav-item active">▦ <span>Dashboard</span></a>
+        <a href="#simulation" class="nav-item">◉ <span>Simulasi</span></a>
+        <a href="#analysis" class="nav-item">▥ <span>Analisis</span></a>
+        <a href="#model" class="nav-item">⌘ <span>Informasi Model</span></a>
+
+        <div class="sidebar-bottom">
+            <div class="side-status">
+                <span class="status-dot"></span>
+                Model aktif
+            </div>
+            <small>System Dynamics Model<br>Indonesia 2000–2035</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">MOSI / SIMULATION</div>
+                <h1>Internet Growth Dashboard</h1>
+                <p>Pemodelan dan Simulasi Pertumbuhan Pengguna Internet Indonesia</p>
+            </div>
+            <div class="top-tag">● SYSTEM ONLINE</div>
+        </header>
+
+        <section id="dashboard">
+            <div class="section-heading">
+                <div>
+                    <h2>Ringkasan Model</h2>
+                    <p>Indikator utama hasil pemodelan dan kalibrasi</p>
+                </div>
+                <span class="period">DATA DASAR · 2024</span>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Pengguna Internet</span>
+                        <span class="stat-icon blue">◎</span>
+                    </div>
+                    <h3 id="stat-users">206,32 Juta</h3>
+                    <small>Data dasar tahun 2024</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Jumlah Penduduk</span>
+                        <span class="stat-icon purple">♙</span>
+                    </div>
+                    <h3 id="stat-population">283,49 Juta</h3>
+                    <small>Data dasar tahun 2024</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Indeks Infrastruktur</span>
+                        <span class="stat-icon green">⌁</span>
+                    </div>
+                    <h3 id="stat-infra">0,8763</h3>
+                    <small>Proxy infrastruktur tahun 2024</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>R-Squared</span>
+                        <span class="stat-icon orange">◈</span>
+                    </div>
+                    <h3 id="stat-r2">0,9156</h3>
+                    <small>Validasi data uji 2020–2024</small>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulation" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Simulasi Pertumbuhan Internet</h2>
+                    <p>Atur skenario untuk melihat hasil proyeksi</p>
+                </div>
+            </div>
+
+            <div class="simulation-layout">
+                <div class="control-card">
+                    <h3>Pengaturan Simulasi</h3>
+                    <p class="muted">Pilih kondisi perkembangan infrastruktur.</p>
+
+                    <label for="scenario">Skenario Infrastruktur</label>
+                    <select id="scenario">
+                        <option value="konservatif">Konservatif</option>
+                        <option value="baseline" selected>Baseline</option>
+                        <option value="optimistis">Optimistis</option>
+                    </select>
+
+                    <div class="input-row">
+                        <div>
+                            <label for="start-year">Tahun Awal</label>
+                            <select id="start-year">
+                                <option value="2025">2025</option>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="end-year">Tahun Akhir</label>
+                            <select id="end-year">
+                                <option value="2035" selected>2035</option>
+                                <option value="2034">2034</option>
+                                <option value="2033">2033</option>
+                                <option value="2032">2032</option>
+                                <option value="2031">2031</option>
+                                <option value="2030">2030</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button id="run-simulation" class="primary-button">
+                        Jalankan Simulasi <span>→</span>
+                    </button>
+
+                    <div id="simulation-message" class="message"></div>
+
+                    <div class="scenario-info">
+                        <strong>Asumsi skenario</strong>
+                        <p>Konservatif: indeks turun 0,005 per tahun.</p>
+                        <p>Baseline: indeks tetap.</p>
+                        <p>Optimistis: indeks naik 0,01 per tahun.</p>
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-heading">
+                        <div>
+                            <h3>Hasil Simulasi</h3>
+                            <p class="muted" id="result-subtitle">Skenario Baseline · 2025–2035</p>
+                        </div>
+                        <span class="live-label">● LIVE RESULT</span>
+                    </div>
+
+                    <div class="result-grid">
+                        <div>
+                            <small>Pengguna pada tahun akhir</small>
+                            <h2 id="result-users">277,68 Juta</h2>
+                        </div>
+                        <div>
+                            <small>Penetrasi tahun akhir</small>
+                            <h2 id="result-penetration">88,64%</h2>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="usersChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analysis" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Analisis Proyeksi</h2>
+                    <p>Perbandingan penetrasi internet dari tiga skenario</p>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-heading">
+                    <h3>Perbandingan Skenario 2025–2035</h3>
+                    <span class="period">PROYEKSI</span>
+                </div>
+                <div class="large-chart">
+                    <canvas id="scenarioChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="chart-heading">
+                    <h3>Data Hasil Simulasi</h3>
+                    <button id="download-csv" class="secondary-button">Unduh CSV ↓</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tahun</th>
+                                <th>Penduduk</th>
+                                <th>Pengguna Internet</th>
+                                <th>Penetrasi</th>
+                                <th>Indeks Infrastruktur</th>
+                                <th>Laju Adopsi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="result-table">
+                            <tr>
+                                <td colspan="6">Memuat hasil simulasi...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="model" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Informasi Model</h2>
+                    <p>Persamaan dan metrik evaluasi model sistem dinamik</p>
+                </div>
+            </div>
+
+            <div class="model-grid">
+                <div class="model-card">
+                    <h3>Persamaan Laju Adopsi</h3>
+                    <div class="formula">
+                        r(t) = 1 / (1 + e<sup>−(β₀ + β₁ I(t))</sup>)
+                    </div>
+
+                    <h3>Persamaan Pertumbuhan Pengguna</h3>
+                    <div class="formula">
+                        U(t+1) = U(t) + r(t) × (P(t+1) − U(t))
+                    </div>
+
+                    <div class="parameter-list">
+                        <div><span>Beta 0</span><strong>-5.401582</strong></div>
+                        <div><span>Beta 1</span><strong>3.838938</strong></div>
+                        <div><span>CAGR Penduduk</span><strong>0.9123%</strong></div>
+                    </div>
+                </div>
+
+                <div class="model-card">
+                    <h3>Evaluasi Model</h3>
+                    <div class="metric-row">
+                        <span>MAE</span>
+                        <strong>5.197.708 orang</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>RMSE</span>
+                        <strong>5.870.446 orang</strong>
+                    </div>
+                    <div class="metric-row">
+                        <span>R-Squared</span>
+                        <strong class="success-text">0,9156</strong>
+                    </div>
+
+                    <div class="model-note">
+                        Evaluasi berdasarkan pengujian historis tahun 2020–2024
+                        dengan data proxy infrastruktur aktual.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div>NetSim · Pemodelan dan Simulasi MOSI</div>
+            <div>Indonesia Internet Growth Simulation · 2025–2035</div>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
